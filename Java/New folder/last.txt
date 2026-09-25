@@ -1,0 +1,259 @@
+import java.awt.*;
+
+public class Calculator extends Frame {
+
+    Calculator() {
+
+        setTitle("Registration Form");
+        setSize(800, 575);
+        setLayout(null);
+        setBackground(new Color(55, 61, 76));
+
+        Label title = new Label("Registration Form");
+        title.setBounds(100, 20, 300, 35);
+        title.setFont(new Font("Arial", Font.BOLD, 26));
+        title.setForeground(Color.YELLOW);
+        add(title);
+
+        Label nameLabel = new Label("Name");
+        nameLabel.setBounds(100, 78, 120, 25);
+        nameLabel.setForeground(Color.WHITE);
+        nameLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(nameLabel);
+
+        TextField name = new TextField("Ram");
+        name.setBounds(260, 70, 425, 33);
+        add(name);
+
+        Label fatherLabel = new Label("Father Name");
+        fatherLabel.setBounds(100, 123, 130, 25);
+        fatherLabel.setForeground(Color.WHITE);
+        fatherLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(fatherLabel);
+
+        TextField fatherName = new TextField("Kumar");
+        fatherName.setBounds(260, 123, 425, 33);
+        add(fatherName);
+
+        Label ageLabel = new Label("Age");
+        ageLabel.setBounds(100, 180, 120, 25);
+        ageLabel.setForeground(Color.WHITE);
+        ageLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(ageLabel);
+
+        TextField age = new TextField("23");
+        age.setBounds(260, 178, 425, 33);
+        add(age);
+
+        Label genderLabel = new Label("Gender");
+        genderLabel.setBounds(100, 238, 120, 25);
+        genderLabel.setForeground(Color.WHITE);
+        genderLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(genderLabel);
+
+        CheckboxGroup genderGroup = new CheckboxGroup();
+
+        Checkbox male = new Checkbox("Male", genderGroup, true);
+        male.setBounds(260, 238, 70, 25);
+        male.setForeground(Color.WHITE);
+        male.setBackground(new Color(55, 61, 76));
+        male.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(male);
+
+        Checkbox female = new Checkbox("Female", genderGroup, false);
+        female.setBounds(365, 238, 85, 25);
+        female.setForeground(Color.WHITE);
+        female.setBackground(new Color(55, 61, 76));
+        female.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(female);
+
+        Label courseLabel = new Label("Course");
+        courseLabel.setBounds(100, 292, 120, 25);
+        courseLabel.setForeground(Color.WHITE);
+        courseLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(courseLabel);
+
+        Choice course = new Choice();
+        course.add("Java");
+        course.add("Python");
+        course.add("C");
+        course.add("C++");
+        course.add("HTML");
+        course.setBounds(260, 285, 425, 30);
+        add(course);
+
+        Label hobbiesLabel = new Label("Hobbies");
+        hobbiesLabel.setBounds(100, 350, 120, 25);
+        hobbiesLabel.setForeground(Color.WHITE);
+        hobbiesLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(hobbiesLabel);
+
+        Checkbox drawing = new Checkbox("Drawing", true);
+        drawing.setBounds(260, 350, 95, 25);
+        drawing.setForeground(Color.WHITE);
+        drawing.setBackground(new Color(55, 61, 76));
+        drawing.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(drawing);
+
+        Checkbox singing = new Checkbox("Singing");
+        singing.setBounds(365, 350, 95, 25);
+        singing.setForeground(Color.WHITE);
+        singing.setBackground(new Color(55, 61, 76));
+        singing.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(singing);
+
+        Checkbox music = new Checkbox("Music");
+        music.setBounds(470, 350, 85, 25);
+        music.setForeground(Color.WHITE);
+        music.setBackground(new Color(55, 61, 76));
+        music.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(music);
+
+        Checkbox others = new Checkbox("Others");
+        others.setBounds(575, 350, 100, 25);
+        others.setForeground(Color.WHITE);
+        others.setBackground(new Color(55, 61, 76));
+        others.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(others);
+
+        Label addressLabel = new Label("Address");
+        addressLabel.setBounds(100, 405, 120, 25);
+        addressLabel.setForeground(Color.WHITE);
+        addressLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(addressLabel);
+
+        TextArea address = new TextArea(
+            "234 - 1d First Street,\n" +
+            "Anna Main Road\n" +
+            "Namakkal"
+        );
+        address.setBounds(260, 390, 425, 108);
+        address.setFont(new Font("Arial", Font.PLAIN, 18));
+        add(address);
+
+        Button save = new Button("Save Details");
+        save.setBounds(260, 530, 160, 32);
+        save.setBackground(Color.BLUE);
+        save.setForeground(Color.WHITE);
+        save.setFont(new Font("Arial", Font.BOLD, 18));
+        add(save);
+
+        Button clear = new Button("Clear All");
+        clear.setBounds(430, 530, 160, 32);
+        clear.setBackground(Color.RED);
+        clear.setForeground(Color.WHITE);
+        clear.setFont(new Font("Arial", Font.BOLD, 18));
+        add(clear);
+
+        setResizable(false);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new Calculator();
+    }
+}
+
+
+
+
+
+
+public void actionPerformed(ActionEvent e) {
+
+    if (e.getSource() == save) {
+
+        // Get input values
+        String nameValue = name.getText();
+        String fatherValue = fatherName.getText();
+        String ageValue = age.getText();
+
+        String genderValue;
+
+        if (male.getState()) {
+            genderValue = "Male";
+        } else {
+            genderValue = "Female";
+        }
+
+        String courseValue = course.getSelectedItem();
+
+        String hobbies = "";
+
+        if (drawing.getState())
+            hobbies += "Drawing ";
+
+        if (singing.getState())
+            hobbies += "Singing ";
+
+        if (music.getState())
+            hobbies += "Music ";
+
+        if (others.getState())
+            hobbies += "Others ";
+
+        String addressValue = address.getText();
+
+
+        // 1. Print all input values on console
+
+        System.out.println("========== Registration Details ==========");
+        System.out.println("Name        : " + nameValue);
+        System.out.println("Father Name : " + fatherValue);
+        System.out.println("Age         : " + ageValue);
+        System.out.println("Gender      : " + genderValue);
+        System.out.println("Course      : " + courseValue);
+        System.out.println("Hobbies     : " + hobbies);
+        System.out.println("Address     : " + addressValue);
+        System.out.println("==========================================");
+
+
+        // 2. Create a file and write all input values
+
+        try {
+
+            FileWriter writer = new FileWriter("RegistrationDetails.txt");
+
+            writer.write("========== Registration Details ==========\n");
+            writer.write("Name        : " + nameValue + "\n");
+            writer.write("Father Name : " + fatherValue + "\n");
+            writer.write("Age         : " + ageValue + "\n");
+            writer.write("Gender      : " + genderValue + "\n");
+            writer.write("Course      : " + courseValue + "\n");
+            writer.write("Hobbies     : " + hobbies + "\n");
+            writer.write("Address     : " + addressValue + "\n");
+            writer.write("==========================================\n");
+
+            writer.close();
+
+            System.out.println("File created successfully!");
+
+        } catch (IOException ex) {
+
+            System.out.println("Error while creating file.");
+            ex.printStackTrace();
+        }
+    }
+
+
+    // Clear button
+    if (e.getSource() == clear) {
+
+        name.setText("");
+        fatherName.setText("");
+        age.setText("");
+        address.setText("");
+
+        male.setState(true);
+        female.setState(false);
+
+        drawing.setState(false);
+        singing.setState(false);
+        music.setState(false);
+        others.setState(false);
+
+        course.select(0);
+
+        System.out.println("All fields cleared.");
+    }
+}
